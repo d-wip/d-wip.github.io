@@ -405,7 +405,7 @@
 
     async function loadExercise(bookFolder, chapterFolder, subFolder, exerciseNR) {
         const container = document.getElementById("exercise-container");
-        const path = `/PortFolio1/src/html/Other/Solutions/${bookFolder}/${chapterFolder}/${subFolder}/${exerciseNR}`;
+        const path = `/src/html/Other/Solutions/${bookFolder}/${chapterFolder}/${subFolder}/${exerciseNR}`;
 
         try {
             const response = await fetch(path);
@@ -469,6 +469,6 @@
         }
     });
 </script>
-<script src="/PortFolio1/src/js/other.js"></script>
+<script src="/src/js/other.js"></script>
 </body>
 </html>

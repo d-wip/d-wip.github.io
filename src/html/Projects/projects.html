@@ -81,14 +81,6 @@
             width: 100%;
         }
 
-        #topbar {
-            font-size: 18pt;
-            padding-top: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1pt solid darkgrey;
-        }
-
-
     </style>
 </head>
 <body>
@@ -166,15 +158,15 @@
 
     // progress [Scrapped, Finished, Prototyping, Designing, Concept, Idea]
     const products = [
-        {id: 1, name:"Personal Website", progress:["Ongoing"], start_date:"30-01-03", end_date:"-", category:["Software","Hobby"], link:"/PortFolio1/src/html/Projects/projects_content/1_website.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
-        {id: 2, name:"4WD Hub motor RC-car", progress:["Finished"], start_date:"01-12-24", end_date:"20-01-25", category:["Electronics","Software","Hobby"], link:"/PortFolio1/src/html/Projects/projects_content/2_4wd-car.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/4WD_thumbnail.png"},
-        {id: 3, name:"Boids light display", progress:["Scrapped"], start_date:"01-02-23", end_date:"31-10-23", category:["Software","Art","Uni"], link:"/PortFolio1/src/html/Projects/projects_content/3_boids-display.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/boids_thumbnail.png"},
-        {id: 4, name:"MonoCopter", progress:["Idea"], start_date:"27-02-22", end_date:"dd-mm-yy", category:["Mechanics","Electronics","Software"], link:"/PortFolio1/src/html/Projects/projects_content/4_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
-        {id: 5, name:"RC plane(s)", progress:["Finished"], start_date:"27-02-20", end_date:"dd-mm-yy", category:["Mechanics","Electronics"], link:"/PortFolio1/src/html/Projects/projects_content/5_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
-        {id: 6, name:"Light cane", progress:["Finished"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Electronics"], link:"/PortFolio1/src/html/Projects/projects_content/6_light-cane.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/light-cane_thumbnail.jpg"},
-        {id: 7, name:"Visio ball", progress:["Finished"], start_date:"27-02-14", end_date:"dd-mm-yy", category:["Mechanics","Electronics","Software"], link:"/PortFolio1/src/html/Projects/projects_content/7_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
-        {id: 8, name:"m", progress:["Concept"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Software"], link:"/PortFolio1/src/html/Projects/projects_content/6_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
-        {id: 9, name:"m", progress:["Concept"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Software"], link:"/PortFolio1/src/html/Projects/projects_content/6_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 1, name:"Personal Website", progress:["Ongoing"], start_date:"30-01-03", end_date:"-", category:["Software","Hobby"], link:"/src/html/Projects/projects_content/1_website.html", img:"/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 2, name:"4WD Hub motor RC-car", progress:["Finished"], start_date:"01-12-24", end_date:"20-01-25", category:["Electronics","Software","Hobby"], link:"/src/html/Projects/projects_content/2_4wd-car.html", img:"/src/html/Projects/projects_content/projects_thumbnails/4WD_thumbnail.png"},
+        {id: 3, name:"Boids light display", progress:["Scrapped"], start_date:"01-02-23", end_date:"31-10-23", category:["Software","Art","Uni"], link:"/src/html/Projects/projects_content/3_boids-display.html", img:"/src/html/Projects/projects_content/projects_thumbnails/boids_thumbnail.png"},
+        {id: 4, name:"MonoCopter", progress:["Idea"], start_date:"27-02-22", end_date:"dd-mm-yy", category:["Mechanics","Electronics","Software"], link:"/src/html/Projects/projects_content/4_project.html", img:"/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 5, name:"RC plane(s)", progress:["Finished"], start_date:"27-02-20", end_date:"dd-mm-yy", category:["Mechanics","Electronics"], link:"/src/html/Projects/projects_content/5_project.html", img:"/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 6, name:"Light cane", progress:["Finished"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Electronics"], link:"/src/html/Projects/projects_content/6_light-cane.html", img:"/src/html/Projects/projects_content/projects_thumbnails/light-cane_thumbnail.jpg"},
+        {id: 7, name:"Visio ball", progress:["Finished"], start_date:"27-02-14", end_date:"dd-mm-yy", category:["Mechanics","Electronics","Software"], link:"/src/html/Projects/projects_content/7_project.html", img:"/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 8, name:"m", progress:["Concept"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Software"], link:"/src/html/Projects/projects_content/6_project.html", img:"/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 9, name:"m", progress:["Concept"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Software"], link:"/src/html/Projects/projects_content/6_project.html", img:"/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
 
     ];
 
