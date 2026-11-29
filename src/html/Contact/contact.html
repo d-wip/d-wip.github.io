@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>DieDesign - Contact</title>
+    <link rel="stylesheet" href="/PortFolio1/src/css/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .resume {
+            line-height: 1.5;
+            padding: 32px 16px;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 44px 48px;
+            border: 1px solid;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid;
+            margin-bottom: 24px;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+        }
+
+        .birthDay {
+            margin-top: 6px;
+            font-size: 13px;
+        }
+
+        .contact-list {
+            list-style: none;
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .contact-list li {
+            margin-bottom: 3px;
+        }
+
+        .contact-list a {
+            text-decoration: none;
+            border-bottom: 1px solid;
+        }
+
+        .section {
+            margin-bottom: 22px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-bottom: 1px solid;
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+        }
+
+        .profile-text {
+            font-size: 14px;
+        }
+
+        .entry {
+            margin-bottom: 14px;
+        }
+
+        .entry-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .entry-period {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .entry-role {
+            font-size: 13.5px;
+            margin-top: 2px;
+        }
+
+        /* Bottom grid for Skills, Languages, Hobbies */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid;
+        }
+
+        .tag-list {
+            list-style: none;
+            font-size: 13.5px;
+        }
+    </style>
+</head>
+<body>
+<div class="topNav">
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/index.html" >
+            HOME
+        </a>
+    </div>
+    <div class="tab  selected" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Contact/contact.html" >
+            Contact
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Projects/projects.html" >
+            Projects
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Blog/blog.html" >
+            Blog
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Other/other.html" >
+            MISC
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Games/games.html" >
+            Games
+        </a>
+    </div>
+</div>
+<main class="resume">
+    <header class="header">
+        <div>
+            <h1 class="name">DIEDE WIP</h1>
+            <p class="birthDay">30-01-2003</p>
+        </div>
+        <ul class="contact-list">
+            <li><a href="mailto:diedewip@gmail.com">diedewip@gmail.com</a></li>
+            <!-- <li><a href="tel:+31683548876">+316 83548876</a></li>
+            <li>Sint Jozefslaan 25, Weert</li> -->
+            <li><a href="https://diedesign.xyz" target="_blank">Diedesign.xyz</a></li>
+            <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+        </ul>
+    </header>
+
+    <section class="section">
+        <h2 class="section-title">Personal Profile</h2>
+        <p class="profile-text">
+            I am interested in anything which has problems to be solved, with experience both in very technical work and
+            the more artsy design direction. I'm passionate about the delivery of my work, which is best represented in my
+            documentation & obsession with details.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Work Experience</h2>
+
+        <div class="entry">
+            <div class="entry-top">
+                <div><b></b>LIDL</b><span>| Weert</span></div>
+                <div class="entry-period">02/2025 – current</div>
+            </div>
+            <div class="entry-role">Logistics</div>
+        </div>
+
+        <div class="entry">
+            <div class="entry-top">
+                <div><b>Restaurant Azie</b><span>| Weert</span></div>
+                <div class="entry-period">09/2021 – 04/2025</div>
+            </div>
+            <div class="entry-role">General kitchen aid</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Study</h2>
+
+        <div class="entry">
+            <div class="entry-top">
+                <div><b>Fontys</b><span>| Eindhoven</span></div>
+                <div class="entry-period">09/2024 – current</div>
+            </div>
+            <div class="entry-role">Mechatronics</div>
+        </div>
+
+        <div class="entry">
+            <div class="entry-top">
+                <div><b>Fontys</b><span>| Venlo</span></div>
+                <div class="entry-period">09/2022 – 07/2024</div>
+            </div>
+            <div class="entry-role">Industrial Design (project based)</div>
+        </div>
+
+        <div class="entry">
+            <div class="entry-top">
+                <div><b>Het College</b><span>| Weert</span></div>
+                <div class="entry-period">09/2015 – 07/2021</div>
+            </div>
+            <div class="entry-role">VWO N&T</div>
+        </div>
+    </section>
+
+    <div class="meta-grid">
+        <section>
+            <h2 class="section-title">Skills</h2>
+            <ul class="tag-list">
+                <li>Excel</li>
+                <li>CAD (Fusion & SolidWorks)</li>
+                <li>Problem solving</li>
+                <li>C++ / Python</li>
+                <li>HTML / CSS / JS</li>
+                <li>LaTeX</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="section-title">Language</h2>
+            <ul class="tag-list">
+                <li>Dutch (native)</li>
+                <li>English (fluent)</li>
+                <li>German (basic)</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="section-title">Hobbies</h2>
+            <ul class="tag-list">
+                <li>Cycling</li>
+                <li>Hiking</li>
+                <li>Baking</li>
+                <li>Tinkering</li>
+            </ul>
+        </section>
+    </div>
+</main>
+<a href="/src/html/Contact/Resume.pdf" download="Resume_WipDiede.pdf">
+    <div class="resume centerItem">
+        <h1>Download PDF version</h1>
+    </div>
+</a>
+</body>
+</html>
+
+
+<!--
+inspired by: https://markdownresume.app/resume-templates/html/
+-->

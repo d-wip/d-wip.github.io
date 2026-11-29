@@ -1,0 +1,14 @@
+Home:
+-Add:
+ -Projects
+ -Blog
+ -Contact
+ -Other
+-How do I want to present:
+ -
+
+
+
+Ideas:
+ - Would be cool to have a topNav that works like a webBrowser as in the pinned tabs(home, resume, contact) and then the tabs that where visited before.
+    I can use this to prompt using right click https://stackoverflow.com/questions/4235426/how-can-i-capture-the-right-click-event-in-javascript

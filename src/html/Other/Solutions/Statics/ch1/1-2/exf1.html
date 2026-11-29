@@ -1,0 +1,261 @@
+<style>
+    .exercise-body {
+        width: 100%;
+        position: relative;
+        font-family: sans-serif;
+        color: #e4e4e7;
+    }
+    .exercise-body h2, .exercise-body h3 {
+        color: #f4f4f5;
+    }
+    .exercise-body table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    .exercise-body th, .exercise-body td {
+        border: 1px solid #3f3f46;
+        padding: 8px;
+        text-align: left;
+    }
+    .exercise-body th {
+        background-color: #27272a;
+    }
+    .canvas-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="exercise-body">
+    <h2>Problem 1-3</h2>
+    <p>The beam has a length of $6\text{ m}$ and is subjected to the loading shown. Determine the reactions at supports $A$ and $B$.</p>
+
+    <h3>Given</h3>
+    <table>
+        <tr>
+            <th>Parameter</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Beam Length ($L$)</td>
+            <td>$6\text{ m}$</td>
+        </tr>
+        <tr>
+            <td>Concentrated Load ($P$)</td>
+            <td>$12\text{ kN}$ at $x = 2\text{ m}$</td>
+        </tr>
+        <tr>
+            <td>Uniform Load ($w$)</td>
+            <td>$4\text{ kN/m}$ from $x = 3\text{ m}$ to $6\text{ m}$</td>
+        </tr>
+    </table>
+
+    <h3>FBD & KD</h3>
+    <div class="canvas-container"></div>
+
+    <h3>Calculation</h3>
+    <p><!-- Add your step-by-step calculations here --></p>
+</div>
+
+<script>
+    (function() {
+        const allBodies = document.querySelectorAll('.exercise-body');
+        const container = allBodies[allBodies.length - 1];
+        const canvasTarget = container.querySelector('.canvas-container');
+
+        const sketch = (p) => {
+            // --- CONVERSION & LAYOUT CONFIG ---
+            const scale = 75;      // 75 pixels = 1 meter
+            const originX = 60;    // Pixel X coordinate for 0 meters
+            const originY = 200;   // Pixel Y coordinate for the beam centerline
+
+            p.setup = () => {
+                let cnv = p.createCanvas(600, 350);
+                cnv.parent(canvasTarget);
+                p.angleMode(p.RADIANS);
+                p.textAlign(p.CENTER, p.CENTER);
+                p.textSize(13);
+            };
+
+            p.draw = () => {
+                p.background("black"); // Dark mode background
+
+                // --- BUILD YOUR EXERCISE USING METERS ---
+
+                // 1. Draw a 6-meter beam starting at x = 0m
+                drawBeam(p, 0, 6, originX, originY, scale);
+
+                // 2. Supports at x = 0m (Pin) and x = 6m (Roller)
+                drawPinSupport(p, 0, originX, originY, scale);
+                drawRollerSupport(p, 6, originX, originY, scale);
+
+                // 3. Point force of 12 kN at x = 2m
+                drawPointForce(p, 2, "12 kN", "down", originX, originY, scale);
+
+                // 4. Uniform load of 4 kN/m spanning from x = 3m to 6m (length = 3m)
+                drawUniformLoad(p, 3, 3, "4 kN/m", originX, originY, scale);
+
+                // 5. Dimension lines to clearly show spans
+                drawDimension(p, 0, 2, "2 m", originX, originY, scale, 50);
+                drawDimension(p, 2, 6, "4 m", originX, originY, scale, 50);
+            };
+        };
+
+        // ==========================================
+        // METER-BASED STRUCTURAL MECHANICS HELPERS
+        // ==========================================
+
+        function drawBeam(p, startX_m, length_m, originX, originY, scale, thickness = 16) {
+            p.push();
+            let px = originX + startX_m * scale;
+            let pLength = length_m * scale;
+            p.fill(210);
+            p.stroke(255);
+            p.strokeWeight(1.5);
+            p.rect(px, originY - thickness / 2, pLength, thickness);
+            p.pop();
+        }
+
+        function drawPinSupport(p, x_m, originX, originY, scale) {
+            p.push();
+            let px = originX + x_m * scale;
+            let py = originY + 8; // bottom of beam
+            p.stroke(220);
+            p.strokeWeight(1.5);
+            p.fill(100, 116, 139);
+
+            let size = 20;
+            p.triangle(px, py, px - size/2, py + size, px + size/2, py + size);
+
+            p.strokeWeight(1);
+            let groundY = py + size;
+            for (let i = -size/2; i <= size/2; i += 5) {
+                p.line(px + i, groundY, px + i - 5, groundY + 5);
+            }
+            p.pop();
+        }
+
+        function drawRollerSupport(p, x_m, originX, originY, scale) {
+            p.push();
+            let px = originX + x_m * scale;
+            let py = originY + 8;
+            p.stroke(220);
+            p.strokeWeight(1.5);
+            p.fill(100, 116, 139);
+
+            let size = 20;
+            p.triangle(px, py, px - size/2, py + size - 6, px + size/2, py + size - 6);
+            p.circle(px - 6, py + size - 2, 6);
+            p.circle(px + 6, py + size - 2, 6);
+            p.line(px - size/2 - 2, py + size + 1, px + size/2 + 2, py + size + 1);
+            p.pop();
+        }
+
+        function drawPointForce(p, x_m, label, direction, originX, originY, scale) {
+            p.push();
+            let px = originX + x_m * scale;
+            let py = originY;
+            p.stroke(248, 113, 113);
+            p.fill(248, 113, 113);
+            p.strokeWeight(2);
+
+            let arrowLength = 45;
+            let startY = direction === "down" ? py - arrowLength : py + arrowLength;
+            let endY = py;
+
+            if (direction === "up") {
+                startY = py + arrowLength;
+                endY = py;
+            }
+
+            p.line(px, startY, px, endY);
+            p.fill(248, 113, 113);
+            p.noStroke();
+
+            if (direction === "down") {
+                p.stroke(248, 113, 113);
+                p.triangle(px, endY, px - 5, endY - 8, px + 5, endY - 8);
+                p.noStroke();
+                p.fill(240);
+                p.text(label, px, startY - 12);
+            } else {
+                p.stroke(248, 113, 113);
+                p.triangle(px, endY, px - 5, endY + 8, px + 5, endY + 8);
+                p.noStroke();
+                p.fill(240);
+                p.text(label, px, startY + 12);
+            }
+            p.pop();
+        }
+
+        function drawUniformLoad(p, startX_m, length_m, label, originX, originY, scale, height = 35) {
+            p.push();
+            let px = originX + startX_m * scale;
+            let pLength = length_m * scale;
+            let botY = originY - 8;
+            let topY = botY - height;
+
+            p.stroke(96, 165, 250);
+            p.fill(96, 165, 250, 40);
+            p.strokeWeight(1);
+
+            p.rect(px, topY, pLength, height);
+
+            let numArrows = Math.max(2, Math.floor(pLength / 22));
+            for (let i = 0; i <= numArrows; i++) {
+                let ax = px + (i / numArrows) * pLength;
+                p.line(ax, topY, ax, botY);
+                p.triangle(ax, botY, ax - 3, botY - 6, ax + 3, botY - 6);
+            }
+
+            p.noStroke();
+            p.fill(224, 242, 254);
+            p.text(label, px + pLength / 2, topY - 12);
+            p.pop();
+        }
+
+        function drawDimension(p, startX_m, endX_m, label, originX, originY, scale, offsetFromBeam = 45) {
+            p.push();
+            let x1 = originX + startX_m * scale;
+            let x2 = originX + endX_m * scale;
+            let y = originY + offsetFromBeam;
+
+            p.stroke(161, 161, 170);
+            p.strokeWeight(1);
+
+            // Extension tick lines from beam to dimension line
+            p.line(x1, originY + 16, x1, y + 5);
+            p.line(x2, originY + 16, x2, y + 5);
+
+            // Main dimension line with arrows
+            p.line(x1, y, x2, y);
+            // Left arrowhead
+            p.line(x1, y, x1 + 6, y - 3);
+            p.line(x1, y, x1 + 6, y + 3);
+            // Right arrowhead
+            p.line(x2, y, x2 - 6, y - 3);
+            p.line(x2, y, x2 - 6, y + 3);
+
+            // Label
+            p.noStroke();
+            p.fill(212, 212, 216);
+            p.text(label, (x1 + x2) / 2, y - 10);
+            p.pop();
+        }
+
+        // Create the p5 instance
+        new p5(sketch);
+
+        // KaTeX trigger
+        if (window.renderMathInElement) {
+            renderMathInElement(container, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ]
+            });
+        }
+    })();
+</script>

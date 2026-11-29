@@ -1,0 +1,124 @@
+<div class="exercise-body">
+    <h3>Problem 12.6.1</h3>
+    <p>A particle launched at $v_0$.</p>
+
+    <div class="canvas-container"></div>
+</div>
+
+<script>
+    (function() {
+        // Find the specific container for this exercise
+        const allBodies = document.querySelectorAll('.exercise-body');
+        const container = allBodies[allBodies.length - 1];
+        const canvasTarget = container.querySelector('.canvas-container');
+
+        // Define the sketch in Instance Mode
+        const sketch = (p) => {
+            let circleX = 200;
+            let circleY = 120; // Adjusted for better fit
+            let circleRadius = 60;
+
+            let graphX = 50;
+            let graphY = 300;
+            let graphAmplitude = 50;
+            let graphPeriod = 300;
+
+            p.setup = () => {
+                let cnv = p.createCanvas(400, 400);
+                cnv.parent(canvasTarget);
+                p.angleMode(p.DEGREES);
+            };
+
+            p.draw = () => {
+                p.background(0);
+
+                let angle = p.frameCount % 360;
+
+                p.fill(255);
+                p.noStroke();
+                p.textSize(16);
+                p.textAlign(p.LEFT, p.CENTER);
+                p.text(`Angle $\\theta$: ${angle}°`, 20, 20);
+
+                // Draw circle and diameters
+                p.noFill();
+                p.stroke(128);
+                p.strokeWeight(2);
+                p.circle(circleX, circleY, 2 * circleRadius);
+                p.line(circleX, circleY - circleRadius, circleX, circleY + circleRadius);
+                p.line(circleX - circleRadius, circleY, circleX + circleRadius, circleY);
+
+                // Calculate point positions
+                let pointX = circleX + circleRadius * p.cos(angle);
+                let pointY = circleY - circleRadius * p.sin(angle);
+
+                p.stroke(255, 100);
+                p.line(circleX, circleY, pointX, pointY);
+
+                p.noStroke();
+                p.fill(255);
+                p.circle(pointX, pointY, 10); // Point on circle
+
+                p.fill('orange');
+                p.circle(pointX, circleY, 8); // Cos projection
+
+                p.fill('red');
+                p.circle(circleX, pointY, 8); // Sin projection
+
+                // Draw Graph Axes
+                p.stroke(100);
+                p.strokeWeight(2);
+                p.line(graphX, graphY, graphX + 300, graphY); // X-axis
+                p.line(graphX, graphY - graphAmplitude, graphX, graphY + graphAmplitude); // Y-axis
+
+                // Draw Curves
+                p.noFill();
+
+                // Cosine Curve
+                p.stroke('orange');
+                p.beginShape();
+                for (let t = 0; t <= 360; t++) {
+                    let x = p.map(t, 0, 360, graphX, graphX + graphPeriod);
+                    let y = graphY - graphAmplitude * p.cos(t);
+                    p.vertex(x, y);
+                }
+                p.endShape();
+
+                // Sine Curve
+                p.stroke('red');
+                p.beginShape();
+                for (let t = 0; t <= 360; t++) {
+                    let x = p.map(t, 0, 360, graphX, graphX + graphPeriod);
+                    let y = graphY - graphAmplitude * p.sin(t);
+                    p.vertex(x, y);
+                }
+                p.endShape();
+
+                // Moving tracker line
+                let lineX = p.map(angle, 0, 360, graphX, graphX + graphPeriod);
+                p.stroke(255, 150);
+                p.line(lineX, graphY - graphAmplitude, lineX, graphY + graphAmplitude);
+
+                // Moving points on graph
+                p.noStroke();
+                p.fill('orange');
+                p.circle(lineX, graphY - graphAmplitude * p.cos(angle), 10);
+                p.fill('red');
+                p.circle(lineX, graphY - graphAmplitude * p.sin(angle), 10);
+            };
+        };
+
+        // Create the p5 instance
+        new p5(sketch);
+
+        // Manually trigger KaTeX for any math in this specific injection
+        if (window.renderMathInElement) {
+            renderMathInElement(container, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ]
+            });
+        }
+    })();
+</script>

@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>DieDesign - Contact</title>
+    <link rel="stylesheet" href="/PortFolio1/src/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/tomorrow-night-bright.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
+    <!-- and it's easy to individually load additional languages -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/languages/go.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <style>
+        .collapsible {
+            background-color: #777;
+            color: white;
+            cursor: pointer;
+            padding: 18px;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .active, .collapsible:hover {
+            background-color: #555;
+        }
+
+        .content {
+            padding: 0 18px;
+            display: none;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+<div class="topNav">
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/index.html" >
+            HOME
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Contact/contact.html" >
+            Contact
+        </a>
+    </div>
+    <div class="tab selected" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Projects/projects.html" >
+            Projects
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Blog/blog.html" >
+            Blog
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Other/other.html" >
+            MISC
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Games/games.html" >
+            Games
+        </a>
+    </div>
+</div>
+<div style="padding-left: 2em; padding-right: 2em;">
+    <h1>4-WD rc car</h1><br>
+    <h2>Why?</h2>
+    <p style="margin-left: 1em">
+        <!-- Add links to other projects that are referenced or related -->
+        Before making this project I had been making (mostly) 3d printer RC cars for a while with the goal of going as fast as possible (eventually hitting ~70km/h).<br>
+        I quickly realized that making axles work properly without proper metal working tools was very difficult. Thus, switched to hubmotors in the form of drone motors (with this setup eventually hitting 153km/h before destroying everything in a crash).<br>
+        While these did work well they gave the car a tendency to spin out. Likely caused by the wheels having slightly different speeds especially when the road isn't perfectly straight. <br>
+        The goal of this project was to experiment with electronic differentials on a lower speed vehicle, I mainly wanted to see if and how it could be done on the software side.
+    </p>
+
+    <h2>Mechanical set-up</h2>
+    <img src="img/2_4wd-car/AxleAssembly_frontView.PNG" width=45%/><img src="img/2_4wd-car/AxleAssembly_topView.PNG" width=45%/>
+    <p style="margin-left: 1em">
+        I ended up going for a very simple crawler design with 2 identical straight axles, thus giving me 4WD & 4 wheel steering all <a target="_blank" href="https://en.wikipedia.org/wiki/Ackermann_steering_geometry">Ackermann steering</a> of course. Again the focus of this project was software not hardware.<br>
+        With this set-up I can not experiment with electronic differentials but also all wheel steering, crabwalking, locked rear open front, etc. <br>
+        <br>
+        The main frame is made with rigid tubes. The axles connect to it using bearings thus allowing the front and rear to move indepentantly from one another.
+    </p>
+
+    <h2>Electronics</h2>
+    <h3>Car</h3>
+    <b style="color:red">INSTERT ELECTRIXC WIRING DIAGRAM WHEN U FINALLY FIND IT YOU GOD DAMNEN DJWNDIWJID MAKING IT AGAIN WOULD"VE BEEN FASTER BY NOW</b>
+    <p style="margin-left: 1em">
+        The Microcontroller used is a small ESP32-C3 board, the main reasons are: it's cheap, it's small, it has bluetooth build in, and most importantly I had o few of them laying around. <br>
+        The MCU is connected to 4 H-bridges each of which controls one (geared) N20 dc hub motor. It's also connected to 2 9g servo's for steering.
+    </p>
+    <h3>Controller</h3>
+    <b style="color:red">INSTERT ELECTRIXC WIRING DIAGRAM WHEN U FINALLY FIND IT YOU GOD DAMNEN DJWNDIWJID MAKING IT AGAIN WOULD"VE BEEN FASTER BY NOW</b>
+    <p style="margin-left: 1em">
+        The controller uses the exact some ESP32-C3 as the car, a joystick (with push button) and a small single colour lcd screen.
+    </p>
+
+    <h2>Software</h2>
+    <p>
+        The software can be broken into a few distinct parts how we do this is of importance, I decided to do the calculation on the transmitter/controllers, the receiver/car is only doing what it's told. <br>
+        This is a bit stupid in hindsight because it means that I'll have more work when changing to a normal rc receiver.
+    </p>
+    <h3>Transmitter</h3>
+
+
+    <button type="button" class="collapsible">Show Code</button>
+        <pre class="content"><code >
+            //to-do
+            // - Make functions out of the individual components
+            // - Check whether the YDIF functions are correct
+            // - Home screen
+            // - Move lock function when in menu
+            // - Add submenu's to each mode which when exited makes action = nullptr
+
+            //POINTERS ARE CONFUSING
+
+            #include <\Wire.h\>
+            #include <\Adafruit_GFX.h\>
+            #include <\Adafruit_SSD1306.h\>
+            #include <\ArduinoBLE.h\>
+            #include <\math.h\>
+
+            //Initial values
+            int angleFront{90}, angleBack{90};
+            int LFdir{0},       RFdir{0},   LRdir{0},   RRdir{0};
+            int LFspeed{0},     RFspeed{0}, LRspeed(0), RRspeed{0};
+
+            int data[10] = {angleFront, angleBack, LFdir, LFspeed, RFdir, RFspeed, LRdir, LRspeed, RRdir, RRspeed};
+
+            int potCenter  = 145; //Actual center of the pot ideally it would be 128
+            int potDead    = 100; //For menu navigation
+            int maxAngle   = 20;
+
+            const double wheelBase = 190;   // Distance between front and rear axles (mm)
+            const double trackWidth = 135;  // Distance between left and right wheels (mm)
+            const double wheelRadius = 43;  // Radius of the wheels (mm)
+
+            // Define screen dimensions
+            #define SCREEN_WIDTH 128
+            #define SCREEN_HEIGHT 32
+
+            // Define I2C address (0x3C is common)
+            #define OLED_ADDR 0x3C
+
+            // Initialize the OLED display
+            Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire);
+
+            // Joystick pins
+            #define JOYSTICK_X    A0
+            #define JOYSTICK_Y    A1
+            #define BUTTON        4
+
+            int lastJoystick = potCenter;
+            bool lastButtonState = 1;
+
+            //Bluetooth Stuff
+            #define SERVICE_UUID        "12345678-1234-1234-1234-123456789abc"
+            #define CHARACTERISTIC_UUID "abcdef01-1234-1234-1234-123456789abc"
+
+            BLEDevice peripheral;
+            BLECharacteristic customCharacteristic;
+
+            // Function prototypes (I placed them here because the class was
+            //giving errors and I dont like it when the functions are above the class)
+            void FOURWS_NDIF();
+            void FRONTWS_NDIF();
+            void REARWS_NDIF();
+            void FOURWS_YDIF();
+            void FRONTWS_YDIF();
+            void REARWS_YDIF();
+            void TANKSTEER();
+            void CRAB_WALK();
+            void (*activeAction)() = nullptr; // nullptr is an empty value it does not even have an adress nor a type.
+
+
+            struct MenuItem {
+            const char* name; //strings (and arrays) are pointers thus *name
+            MenuItem* submenu;
+            int submenuLength; //I should/could get rid of this one it's not used anymore
+            void (*action)(); //don't fully understand this
+            };
+
+
+            //modes submenu
+            MenuItem modes[] {
+            {"Return", nullptr, 0, nullptr},
+            {"4WS NO DIF", nullptr, 0, FOURWS_NDIF},
+            {"4WS YES DIF", nullptr, 0, FOURWS_YDIF},
+            {"FWS NO DIF", nullptr, 0, FRONTWS_NDIF},
+            {"FWS YES DIF", nullptr, 0, FRONTWS_YDIF},
+            {"RWS NO DIF", nullptr, 0, REARWS_NDIF},
+            {"RWS YES DIF", nullptr, 0, REARWS_YDIF},
+            {"CRAB WALK", nullptr, 0, CRAB_WALK},
+            {"FRIGGING TANK", nullptr, 0, TANKSTEER},
+            {nullptr, nullptr, 0, nullptr} //This helps lol -_- without it menu's are printed together
+            };
+
+            MenuItem info[] {
+            {"Return", nullptr, 0, nullptr},
+            {"Info1", nullptr, 0, nullptr},
+            {"Info2", nullptr, 0, nullptr},
+            {"Info3", nullptr, 0, nullptr},
+            {"Info4", nullptr, 0, nullptr},
+            {nullptr, nullptr, 0, nullptr}
+            };
+
+
+            //main menu
+            MenuItem mainMenu[] {
+            {"Return", nullptr, 0, nullptr},
+            {"Modes", modes, 9, nullptr},
+            {"Information", info, 5, nullptr},
+            {"1", nullptr, 0, nullptr},
+            {"2", nullptr, 0, nullptr},
+            {"3", nullptr, 0, nullptr},
+            {"4", nullptr, 0, nullptr},
+            {nullptr, nullptr, 0, nullptr}
+            };
+
+            MenuItem* currentMenu = mainMenu;
+            int currentMenuLength = 7;
+            int currentSelection = 0;
+            MenuItem* menuStack[10];
+            int stackPointer = 0;
+
+
+            //Next 8 functions are all different drive functions. Best way to understand them is seeing them function.
+            void FOURWS_NDIF() {
+            int xValue = analogRead(JOYSTICK_X);
+            int yValue = analogRead(JOYSTICK_Y);
+
+            if(yValue <= potCenter) {
+            angleFront = map(yValue, 0, potCenter, 90 + maxAngle, 90);
+            angleBack = map(yValue, 0, potCenter, 90 - maxAngle, 90);
+            } else {
+            angleFront = map(yValue, potCenter, 255, 90, 90 - maxAngle);
+            angleBack = map(yValue, potCenter, 255, 90, 90 + maxAngle);
+            }
+
+            if(xValue <= potCenter) {
+            LFspeed = RFspeed = LRspeed = RRspeed = map(xValue, potCenter, 0, 0, 255);
+            LFdir = RFdir = LRdir = RRdir = 0;
+            } else {
+            LFspeed = RFspeed = LRspeed = RRspeed = map(xValue, potCenter, 255, 0, 255);
+            LFdir = RFdir = LRdir = RRdir = 1;
+            }
+
+            data[0] = angleFront;
+            data[1] = angleBack;
+            data[2] = LFdir;
+            data[3] = LFspeed;
+            data[4] = RFdir;
+            data[5] = RFspeed;
+            data[6] = LRdir;
+            data[7] = LRspeed;
+            data[8] = RRdir;
+            data[9] = RRspeed;
+            }
+
+            void FOURWS_YDIF() {
+            int vehicleSpeed = analogRead(JOYSTICK_X);
+            int steeringAngle = analogRead(JOYSTICK_Y);
+
+            int trackWidth{135}, wheelRadius{43};
+
+            if(steeringAngle <= potCenter) {
+            angleFront = map(steeringAngle, 0, potCenter, 90 + maxAngle, 90);
+            angleBack = map(steeringAngle, 0, potCenter, 90 - maxAngle, 90);
+            } else {
+            angleFront = map(steeringAngle, potCenter, 255, 90, 90 - maxAngle);
+            angleBack = map(steeringAngle, potCenter, 255, 90, 90 + maxAngle);
+            }
+
+
+            int speed;
+            bool dir;
+
+            if (vehicleSpeed < potCenter) {
+            // Backward motion
+            speed = map(vehicleSpeed, 0, potCenter, 255, 0);  // Speed decreases as joystick moves backward
+            dir = 0;  // Direction: backward
+            } else if (vehicleSpeed > potCenter) {
+            // Forward motion
+            speed = map(vehicleSpeed, potCenter, 255, 0, 255);  // Speed increases as joystick moves forward
+            dir = 1;  // Direction: forward
+            } else {
+            // Neutral position
+            speed = 0;  // No movement
+            dir = 1;    // Default direction when stopped
+            }
+
+            double steeringAngleDegrees = map(steeringAngle, 0, 255, -2 * maxAngle, 2 * maxAngle);
+            double steeringAngleRad = steeringAngleDegrees * M_PI / 180.0;
+
+            // Calculate turning radius using the Ackermann steering geometry
+            double turningRadius = wheelBase / tan(steeringAngleRad);
+
+            double yawRate;
+            // Calculate yaw rate (angular velocity of the car)
+            if (turningRadius == 0) turningRadius = 999999;
+            if (speed != 0) {
+            yawRate = speed / turningRadius; // rad/s
+            } else {
+            yawRate = 999999;
+            }
+
+            // Calculate turning radii for each wheel
+            double R_IF = turningRadius + trackWidth / 2;  // Inner Front
+            double R_OF = turningRadius - trackWidth / 2;  // Outer Front
+            double R_IR = R_IF;                            // Inner Rear
+            double R_OR = R_OF;                            // Outer Rear
+
+            // Calculate linear velocities for each wheel
+            double V_IF = R_IF * yawRate; // Inner Front Wheel Linear Speed
+            double V_OF = R_OF * yawRate; // Outer Front Wheel Linear Speed
+            double V_IR = R_IR * yawRate; // Inner Rear Wheel Linear Speed
+            double V_OR = R_OR * yawRate; // Outer Rear Wheel Linear Speed
+
+            // Calculate angular velocities for each wheel
+            double omega_IF = V_IF / wheelRadius; // rad/s
+            double omega_OF = V_OF / wheelRadius; // rad/s
+            double omega_IR = V_IR / wheelRadius; // rad/s
+            double omega_OR = V_OR / wheelRadius; // rad/s
+
+            double maxOmega = max(max(abs(omega_IF), abs(omega_OF)), max(abs(omega_IR), abs(omega_OR)));
+            LFspeed = (int)(omega_IF / maxOmega * speed);
+            RFspeed = (int)(omega_OF / maxOmega * speed);
+            LRspeed = (int)(omega_IR / maxOmega * speed);
+            RRspeed = (int)(omega_OR / maxOmega * speed);
+
+            LFdir = RFdir = LRdir = RRdir = dir;
+
+            data[0] = angleFront;
+            data[1] = angleBack;
+            data[2] = LFdir;
+            data[3] = LFspeed;
+            data[4] = RFdir;
+            data[5] = RFspeed;
+            data[6] = LRdir;
+            data[7] = LRspeed;
+            data[8] = RRdir;
+            data[9] = RRspeed;
+            }
+
+            void FRONTWS_NDIF() {
+            int xValue = analogRead(JOYSTICK_X);
+            int yValue = analogRead(JOYSTICK_Y);
+
+            if(yValue <= potCenter) {
+            angleFront = map(yValue, 0, potCenter, 90 + maxAngle, 90);
+            angleBack = 90;
+            } else {
+            angleFront = map(yValue, potCenter, 255, 90, 90 - maxAngle);
+            angleBack = 90;
+            }
+
+            if(xValue <= potCenter) {
+            LFspeed = RFspeed = LRspeed = RRspeed = map(xValue, potCenter, 0, 0, 255);
+            LFdir = RFdir = LRdir = RRdir = 0;
+            } else {
+            LFspeed = RFspeed = LRspeed = RRspeed = map(xValue, potCenter, 255, 0, 255);
+            LFdir = RFdir = LRdir = RRdir = 1;
+            }
+
+            data[0] = angleFront;
+            data[1] = angleBack;
+            data[2] = LFdir;
+            data[3] = LFspeed;
+            data[4] = RFdir;
+            data[5] = RFspeed;
+            data[6] = LRdir;
+            data[7] = LRspeed;
+            data[8] = RRdir;
+            data[9] = RRspeed;
+            }
+
+            void FRONTWS_YDIF() {
+            int vehicleSpeed = analogRead(JOYSTICK_X);
+            int steeringAngle = analogRead(JOYSTICK_Y);
+
+            int wheelBase{190}, trackWidth{135}, wheelRadius{43};
+
+            if(steeringAngle <= potCenter) {
+            angleFront = map(steeringAngle, 0, potCenter, 90 + maxAngle, 90);
+            } else {
+            angleFront = map(steeringAngle, potCenter, 255, 90, 90 - maxAngle);
+            }
+
+
+            int speed;
+            bool dir;
+
+            if (vehicleSpeed < potCenter) {
+            // Backward motion
+            speed = map(vehicleSpeed, 0, potCenter, 255, 0);  // Speed decreases as joystick moves backward
+            dir = 0;  // Direction: backward
+            } else if (vehicleSpeed > potCenter) {
+            // Forward motion
+            speed = map(vehicleSpeed, potCenter, 255, 0, 255);  // Speed increases as joystick moves forward
+            dir = 1;  // Direction: forward
+            } else {
+            // Neutral position
+            speed = 0;  // No movement
+            dir = 1;    // Default direction when stopped
+            }
+
+            double steeringAngleDegrees = map(steeringAngle, 0, 255, -2 * maxAngle, 2 * maxAngle);
+            double steeringAngleRad = steeringAngleDegrees * M_PI / 180.0;
+
+            // Calculate turning radius using the Ackermann steering geometry
+            double turningRadius = wheelBase / tan(steeringAngleRad);
+
+            double yawRate;
+            // Calculate yaw rate (angular velocity of the car)
+            if (turningRadius == 0) turningRadius = 999999;
+            if (speed != 0) {
+            yawRate = speed / turningRadius; // rad/s
+            } else {
+            yawRate = 999999;
+            }
+
+            // Calculate turning radii for each wheel
+            double R_IF = turningRadius + trackWidth / 2;  // Inner Front
+            double R_OF = turningRadius - trackWidth / 2;  // Outer Front
+            double R_IR = R_IF;                            // Inner Rear
+            double R_OR = R_OF;                            // Outer Rear
+
+            // Calculate linear velocities for each wheel
+            double V_IF = R_IF * yawRate; // Inner Front Wheel Linear Speed
+            double V_OF = R_OF * yawRate; // Outer Front Wheel Linear Speed
+            double V_IR = R_IR * yawRate; // Inner Rear Wheel Linear Speed
+            double V_OR = R_OR * yawRate; // Outer Rear Wheel Linear Speed
+
+            // Calculate angular velocities for each wheel
+            double omega_IF = V_IF / wheelRadius; // rad/s
+            double omega_OF = V_OF / wheelRadius; // rad/s
+            double omega_IR = V_IR / wheelRadius; // rad/s
+            double omega_OR = V_OR / wheelRadius; // rad/s
+
+            double maxOmega = max(max(abs(omega_IF), abs(omega_OF)), max(abs(omega_IR), abs(omega_OR)));
+            int motorIF = (int)(omega_IF / maxOmega * speed); // (int) cast value to int
+            int motorOF = (int)(omega_OF / maxOmega * speed);
+            int motorIR = (int)(omega_IR / maxOmega * speed);
+            int motorOR = (int)(omega_OR / maxOmega * speed);
+
+            LFdir = RFdir = LRdir = RRdir = dir;
+
+            // Adjust motor speeds based on calculated velocities
+            LFspeed = motorIF;
+            RFspeed = motorOF;
+            LRspeed = motorIR;
+            RRspeed = motorOR;
+
+            data[0] = angleFront;
+            data[1] = 90;
+            data[2] = LFdir;
+            data[3] = LFspeed;
+            data[4] = RFdir;
+            data[5] = RFspeed;
+            data[6] = LRdir;
+            data[7] = LRspeed;
+            data[8] = RRdir;
+            data[9] = RRspeed;
+            }
+
+            void REARWS_NDIF() {
+            int xValue = analogRead(JOYSTICK_X);
+            int yValue = analogRead(JOYSTICK_Y);
+
+            if(yValue <= potCenter) {
+            angleFront = 90;
+            angleBack = map(yValue, 0, potCenter, 90 - maxAngle, 90);
+            } else {
+            angleFront = 90;
+            angleBack = map(yValue, potCenter, 255, 90, 90 + maxAngle);
+            }
+
+            if(xValue <= potCenter) {
+            LFspeed = RFspeed = LRspeed = RRspeed = map(xValue, potCenter, 0, 0, 255);
+            LFdir = RFdir = LRdir = RRdir = 0;
+            } else {
+            LFspeed = RFspeed = LRspeed = RRspeed = map(xValue, potCenter, 255, 0, 255);
+            LFdir = RFdir = LRdir = RRdir = 1;
+            }
+
+            data[0] = angleFront;
+            data[1] = angleBack;
+            data[2] = LFdir;
+            data[3] = LFspeed;
+            data[4] = RFdir;
+            data[5] = RFspeed;
+            data[6] = LRdir;
+            data[7] = LRspeed;
+            data[8] = RRdir;
+            data[9] = RRspeed;
+            }
+
+            void REARWS_YDIF() {
+            int vehicleSpeed = analogRead(JOYSTICK_X);
+            int steeringAngle = analogRead(JOYSTICK_Y);
+
+            int wheelBase{190}, trackWidth{135}, wheelRadius{43};
+
+            if(steeringAngle <= potCenter) {
+            angleBack = map(steeringAngle, 0, potCenter, 90 - maxAngle, 90);
+            } else {
+            angleBack = map(steeringAngle, potCenter, 255, 90, 90 + maxAngle);
+            }
+
+
+            int speed;
+            bool dir;
+
+            if (vehicleSpeed < potCenter) {
+            // Backward motion
+            speed = map(vehicleSpeed, 0, potCenter, 255, 0);  // Speed decreases as joystick moves backward
+            dir = 0;  // Direction: backward
+            } else if (vehicleSpeed > potCenter) {
+            // Forward motion
+            speed = map(vehicleSpeed, potCenter, 255, 0, 255);  // Speed increases as joystick moves forward
+            dir = 1;  // Direction: forward
+            } else {
+            // Neutral position
+            speed = 0;  // No movement
+            dir = 1;    // Default direction when stopped
+            }
+
+            double steeringAngleDegrees = map(steeringAngle, 0, 255, -2 * maxAngle, 2 * maxAngle);
+            double steeringAngleRad = steeringAngleDegrees * M_PI / 180.0;
+
+            // Calculate turning radius using the Ackermann steering geometry
+            double turningRadius = wheelBase / tan(steeringAngleRad);
+
+            double yawRate;
+            // Calculate yaw rate (angular velocity of the car)
+            if (turningRadius == 0) turningRadius = 999999;
+            if (speed != 0) {
+            yawRate = speed / turningRadius; // rad/s
+            } else {
+            yawRate = 999999;
+            }
+
+            // Calculate turning radii for each wheel
+            double R_IF = turningRadius + trackWidth / 2;  // Inner Front
+            double R_OF = turningRadius - trackWidth / 2;  // Outer Front
+            double R_IR = R_IF;                            // Inner Rear
+            double R_OR = R_OF;                            // Outer Rear
+
+            // Calculate linear velocities for each wheel
+            double V_IF = R_IF * yawRate; // Inner Front Wheel Linear Speed
+            double V_OF = R_OF * yawRate; // Outer Front Wheel Linear Speed
+            double V_IR = R_IR * yawRate; // Inner Rear Wheel Linear Speed
+            double V_OR = R_OR * yawRate; // Outer Rear Wheel Linear Speed
+
+            // Calculate angular velocities for each wheel
+            double omega_IF = V_IF / wheelRadius; // rad/s
+            double omega_OF = V_OF / wheelRadius; // rad/s
+            double omega_IR = V_IR / wheelRadius; // rad/s
+            double omega_OR = V_OR / wheelRadius; // rad/s
+
+            double maxOmega = max(max(abs(omega_IF), abs(omega_OF)), max(abs(omega_IR), abs(omega_OR)));
+            int motorIF = (int)(omega_IF / maxOmega * speed);
+            int motorOF = (int)(omega_OF / maxOmega * speed);
+            int motorIR = (int)(omega_IR / maxOmega * speed);
+            int motorOR = (int)(omega_OR / maxOmega * speed);
+
+            LFdir = RFdir = LRdir = RRdir = dir;
+
+            // Adjust motor speeds based on calculated velocities
+            LFspeed = motorIF;
+            RFspeed = motorOF;
+            LRspeed = motorIR;
+            RRspeed = motorOR;
+
+            data[0] = 90;
+            data[1] = angleBack;
+            data[2] = LFdir;
+            data[3] = LFspeed;
+            data[4] = RFdir;
+            data[5] = RFspeed;
+            data[6] = LRdir;
+            data[7] = LRspeed;
+            data[8] = RRdir;
+            data[9] = RRspeed;
+            }
+
+            void CRAB_WALK() {
+            int xValue = analogRead(JOYSTICK_X);
+            int yValue = analogRead(JOYSTICK_Y);
+
+            if(yValue <= potCenter) {
+            angleFront = map(yValue, 0, potCenter, 90 + maxAngle, 90);
+            angleBack = map(yValue, 0, potCenter, 90 + maxAngle, 90);
+            } else {
+            angleFront = map(yValue, potCenter, 255, 90, 90 - maxAngle);
+            angleBack = map(yValue, potCenter, 255, 90, 90 - maxAngle);
+            }
+
+            if(xValue <= potCenter) {
+            LFspeed = RFspeed = LRspeed = RRspeed = map(xValue, potCenter, 0, 0, 255);
+            LFdir = RFdir = LRdir = RRdir = 0;
+            } else {
+            LFspeed = RFspeed = LRspeed = RRspeed = map(xValue, potCenter, 255, 0, 255);
+            LFdir = RFdir = LRdir = RRdir = 1;
+            }
+
+            data[0] = angleFront;
+            data[1] = angleBack;
+            data[2] = LFdir;
+            data[3] = LFspeed;
+            data[4] = RFdir;
+            data[5] = RFspeed;
+            data[6] = LRdir;
+            data[7] = LRspeed;
+            data[8] = RRdir;
+            data[9] = RRspeed;
+            }
+
+            void TANKSTEER() {
+            int xValue = analogRead(JOYSTICK_X);
+            int yValue = analogRead(JOYSTICK_Y);
+
+            int leftSpeed, rightSpeed, leftDir, rightDir;
+
+            // Map joystick input to motor control
+            if (xValue >= potCenter) {
+            // Forward movement
+            int baseSpeed = map(xValue, potCenter, 255, 0, 255); // Base speed derived from yValue
+            int turnAdjust = map(yValue, 0, 255, -255, 255);     // Turning adjustment based on xValue
+
+            leftSpeed = baseSpeed - turnAdjust;
+            rightSpeed = baseSpeed + turnAdjust;
+            } else {
+            // Backward movement
+            int baseSpeed = map(xValue, 0, potCenter, 255, 0);   // Base speed for reverse
+            int turnAdjust = map(yValue, 0, 255, -255, 255);     // Turning adjustment based on xValue
+
+            leftSpeed = -baseSpeed - turnAdjust;
+            rightSpeed = -baseSpeed + turnAdjust;
+            }
+
+            if (leftSpeed < 0 && rightSpeed > 0) {
+            leftSpeed = max(leftSpeed, -255);
+            rightSpeed = min(rightSpeed, 255);
+            } else if (rightSpeed < 0 && leftSpeed > 0) {
+            rightSpeed = max(rightSpeed, -255);
+            leftSpeed = min(leftSpeed, 255);
+            }
+
+            // Clamp motor speeds to valid range
+            leftSpeed = constrain(leftSpeed, -255, 255);
+            rightSpeed = constrain(rightSpeed, -255, 255);
+
+            // Set motor directions based on speeds
+            leftDir = (leftSpeed >= 0) ? 1 : 0;
+            rightDir = (rightSpeed >= 0) ? 1 : 0;
+
+            // Ensure motor speeds are positive for PWM
+            leftSpeed = abs(leftSpeed);
+            rightSpeed = abs(rightSpeed);
+
+
+            //if (rightSpeed > 255) rightSpeed = 255;
+            //if (leftSpeed > 255) leftSpeed = 255;
+
+            data[0] = 90;
+            data[1] = 90;
+            data[2] = leftDir;
+            data[3] = rightSpeed;
+            data[4] = rightDir;
+            data[5] = leftSpeed;
+            data[6] = leftDir;
+            data[7] = rightSpeed;
+            data[8] = rightDir;
+            data[9] = leftSpeed;
+            }
+
+            void renderMenu() {
+            display.clearDisplay();
+            display.setTextSize(1);
+            display.setTextColor(SSD1306_WHITE);
+
+            for (int i{0}; i < currentMenuLength; i++) {
+            if (i == currentSelection) {
+            display.setCursor(0, i*10 - currentSelection*10);
+            display.print("> ");
+            } else {
+            display.setCursor(10, i*10 - currentSelection*10);
+            }
+            display.println(currentMenu[i].name);
+            }
+            display.display();
+            }
+
+
+            void inputHandling() {
+            int joystick = analogRead(JOYSTICK_X);
+            bool buttonState = digitalRead(BUTTON);
+
+            // Moving through the menu usiong the joystick
+            if (joystick < potCenter - potDead && lastJoystick >= potCenter - potDead) {
+            if(currentSelection > 0) {
+            currentSelection--;
+            }
+            } else if (joystick > potCenter + potDead && lastJoystick <= potCenter + potDead) {
+            if (currentSelection < currentMenuLength - 1) {
+            currentSelection++;
+            }
+            }
+
+
+            // selecting menus using the button
+            if (buttonState == LOW && lastButtonState == HIGH) {
+            if (currentSelection == 0 && stackPointer > 0) {
+
+            // Return to previous menu
+            currentMenu = menuStack[--stackPointer];
+            currentMenuLength = 0;
+
+            // Dynamically calculate the length of the previous menu
+            while (currentMenu[currentMenuLength].name != nullptr) {
+            currentMenuLength++;
+            }
+
+            currentSelection = 0;
+            } else if (currentMenu[currentSelection].submenu != nullptr) {
+            // Enter submenu
+            menuStack[stackPointer++] = currentMenu;
+            currentMenu = currentMenu[currentSelection].submenu;
+            currentMenuLength = 0;
+
+            // Dynamically calculate the length of the submenu
+            while (currentMenu[currentMenuLength].name != nullptr) {
+            currentMenuLength++;
+            }
+
+            currentSelection = 0;
+            } else if (currentMenu[currentSelection].action != nullptr) {
+            activeAction = currentMenu[currentSelection].action; //Does the actions
+            } else {
+            // Handle action for non-submenu items
+            //Serial.println("Action: " + String(currentMenu[currentSelection].name));
+            }
+            }
+
+            // Serial.print("button ");
+            // Serial.print(buttonState);
+            // Serial.print(" Currentselection: ");
+            // Serial.println(currentSelection);
+            lastJoystick = joystick;
+            lastButtonState = buttonState;
+            }
+
+            void setup() {
+            Serial.begin(115200);
+            analogReadResolution(8); //255 We do not need more
+            pinMode(BUTTON, INPUT_PULLUP);
+
+            // Initialize the display
+            if (!display.begin(OLED_ADDR)) {
+            Serial.println(F("SSD1306 allocation failed"));
+            for (;;);
+            }
+
+            // Clear the buffer
+            display.clearDisplay();
+            display.display();
+
+
+            // Initialize BLE
+            if (!BLE.begin()) {
+            Serial.println("Starting BLE failed!");
+            while (1);
+            }
+
+            Serial.println("Central device scanning for peripherals...");
+
+            // Start scanning for peripherals
+            BLE.scan();
+            }
+
+            void loop() {
+            // Read joystick values
+
+            Serial.print(LFspeed);
+            Serial.print("   ");
+            Serial.println(RFspeed);
+            Serial.print(LRspeed);
+            Serial.print("   ");
+            Serial.println(RRspeed);
+
+            if (activeAction != nullptr) { //
+            activeAction();
+            }
+            inputHandling();
+            renderMenu();
+
+
+            // Check for available peripherals
+            BLEDevice device = BLE.available();
+
+            if (device.localName() == "ESP32_Peripheral") {
+            BLE.stopScan();
+            Serial.println("Connecting to peripheral...");
+
+            if (device.connect()) {
+            Serial.println("Connected!");
+            peripheral = device;
+
+            // Discover attributes and find the characteristic
+            if (peripheral.discoverAttributes()) {
+            customCharacteristic = peripheral.characteristic(CHARACTERISTIC_UUID);
+            if (!customCharacteristic) {
+            Serial.println("Custom characteristic not found!");
+            peripheral.disconnect();
+            peripheral = BLEDevice();
+            }
+            } else {
+            Serial.println("Failed to discover attributes!");
+            peripheral.disconnect();
+            peripheral = BLEDevice();
+            }
+            } else {
+            Serial.println("Failed to connect to peripheral.");
+            BLE.scan();
+            }
+            }
+
+            // Send data if connected to the Peripheral
+            if (peripheral && peripheral.connected() && customCharacteristic) {
+            static unsigned long lastSendTime = 0;
+            unsigned long currentTime = millis();
+
+            // Send data 10 times per second (every 100ms)
+            if (currentTime - lastSendTime >= 100) {
+            lastSendTime = currentTime;
+
+            String sendData = "";
+            for(int i{0}; i<10; i++) {
+            sendData += String(data[i]);
+            if(i < 9) sendData += ",";
+            }
+
+            customCharacteristic.writeValue(sendData.c_str());
+
+            // if (Serial) {
+            //   Serial.println("Data sent: " + sendData); //keep this in mind! when Serialprint isn't used it slows down the program!!
+            // }
+            }
+            }
+
+            // If disconnected, reset and start scanning again
+            if (peripheral && !peripheral.connected()) {
+            Serial.println("Peripheral disconnected.");
+            peripheral = BLEDevice();
+            BLE.scan();
+            }
+            }
+        </code></pre>
+
+    <p style="margin-left: 1em">
+
+    </p>
+    <h3>Receiver</h3>
+    <p style="margin-left: 1em">
+
+    </p>
+
+    <h2>End-result</h2>
+
+    <h2>Conclusions</h2>
+</div>
+
+
+<script>
+    var coll = document.getElementsByClassName("collapsible");
+    var i;
+
+    for (i = 0; i < coll.length; i++) {
+        coll[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        });
+    }
+</script>
+</body>
+</html>
+
+<!--
+nav tab css inspired by: https://stackblitz.com/edit/web-platform-wgsvqs?file=index.html
+collapsable sections inspired by: https://www.w3schools.com/howto/howto_js_collapsible.asp
+-->

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <link rel="stylesheet" href="/PortFolio1/src/css/style.css">
+    <style>
+
+        .sort-container {
+            display: flex;
+        }
+
+        .sidebar {
+            padding-left: 2vw;
+            padding-right: 2vw;
+            border-right: 1pt darkgrey dashed;
+            width: 10%;
+            min-width: 170px;
+        }
+
+        .grid {
+            word-wrap: break-word;
+            width: 100%;
+            padding-right: 5vh;
+            padding-left: 5vh;
+            padding-top: 3vh;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(20vw, 3fr));
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            gap: 20px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            max-width: 100%;
+            margin-top: 1vh;
+            margin-bottom: 1vh;
+            padding-left: 3vh;
+            padding-right: 3vh;
+            border:  1px solid darkgrey;
+            border-radius: 15px;
+
+            height: 100%;
+            min-width: 20vw;
+            transition: background-color 2s ease;
+        }
+        .project-card:hover {
+            background-color: dimgray;
+            text-decoration: none;
+        }
+
+        .project-card > a {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .thumbnail {
+            border:  1pt solid darkgrey;
+            border-radius: 10px;
+            max-width: 100%;
+            max-height: 50%;
+            background-size: 100% auto;
+            width: auto;
+        }
+
+        input[type="range"] {
+            width: 100%;
+        }
+
+        select {
+            width: 100%;
+        }
+
+        #topbar {
+            font-size: 18pt;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1pt solid darkgrey;
+        }
+
+
+    </style>
+</head>
+<body>
+<div class="topNav">
+    <div id="trapezoid"></div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/index.html" >
+            HOME
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Contact/contact.html" >
+            Contact
+        </a>
+    </div>
+    <div class="tab selected" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Projects/projects.html" >
+            Projects
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Blog/blog.html" >
+            Blog
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Other/other.html" >
+            MISC
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Games/games.html" >
+            Games
+        </a>
+    </div>
+</div>
+
+<div class="sort-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h3>Categories</h3>
+        <div id="categoryList">
+            <!--
+            List with Categorie checkboxes auto inserts itself here.
+            -->
+        </div>
+        <br>
+
+        <h3>Progress</h3>
+        <div id="progressList">
+            <!--
+            List with Progress checkboxes auto inserts itself here.
+            -->
+        </div>
+        <h3>Range</h3>
+        <input type="range" id="range" min="946684800000" max="1924905600000" step="86400000" > <!-- These are the timestamps for 2000 - 2030 -->
+        <span id="rangeValue">31-12-30</span>
+
+        <h3>Sort by</h3>
+        <select id="filter_option" >
+            <option value="new-old" id="new_old">start date (new -> old)</option>
+            <option value="old-new" id="old_new">start date (old -> new)</option>
+            <option value="alphabetically_down" id="progress_down">alphabetically descending</option>
+            <option value="alphabetically_up" id="progress_up">alphabetically ascending</option>
+            <option value="progress_down">progress descending</option>
+            <option value="progress_up">progress ascending</option>
+        </select>
+    </aside>
+
+    <main id="productGrid" class="grid">
+        <!-- Projects will be inserted here by JS -->
+    </main>
+</div>
+
+<script>
+
+    // progress [Scrapped, Finished, Prototyping, Designing, Concept, Idea]
+    const products = [
+        {id: 1, name:"Personal Website", progress:["Ongoing"], start_date:"30-01-03", end_date:"-", category:["Software","Hobby"], link:"/PortFolio1/src/html/Projects/projects_content/1_website.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 2, name:"4WD Hub motor RC-car", progress:["Finished"], start_date:"01-12-24", end_date:"20-01-25", category:["Electronics","Software","Hobby"], link:"/PortFolio1/src/html/Projects/projects_content/2_4wd-car.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/4WD_thumbnail.png"},
+        {id: 3, name:"Boids light display", progress:["Scrapped"], start_date:"01-02-23", end_date:"31-10-23", category:["Software","Art","Uni"], link:"/PortFolio1/src/html/Projects/projects_content/3_boids-display.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/boids_thumbnail.png"},
+        {id: 4, name:"MonoCopter", progress:["Idea"], start_date:"27-02-22", end_date:"dd-mm-yy", category:["Mechanics","Electronics","Software"], link:"/PortFolio1/src/html/Projects/projects_content/4_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 5, name:"RC plane(s)", progress:["Finished"], start_date:"27-02-20", end_date:"dd-mm-yy", category:["Mechanics","Electronics"], link:"/PortFolio1/src/html/Projects/projects_content/5_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 6, name:"Light cane", progress:["Finished"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Electronics"], link:"/PortFolio1/src/html/Projects/projects_content/6_light-cane.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/light-cane_thumbnail.jpg"},
+        {id: 7, name:"Visio ball", progress:["Finished"], start_date:"27-02-14", end_date:"dd-mm-yy", category:["Mechanics","Electronics","Software"], link:"/PortFolio1/src/html/Projects/projects_content/7_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 8, name:"m", progress:["Concept"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Software"], link:"/PortFolio1/src/html/Projects/projects_content/6_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+        {id: 9, name:"m", progress:["Concept"], start_date:"27-02-18", end_date:"dd-mm-yy", category:["Mechanics","Software"], link:"/PortFolio1/src/html/Projects/projects_content/6_project.html", img:"/PortFolio1/src/html/Projects/projects_content/projects_thumbnails/TEST(4-3).png"},
+
+    ];
+
+    const ddm_progress = {
+        "Scrapped": 0,
+        "Idea": 1,
+        "Concept": 2,
+        "Designing": 3,
+        "Prototyping": 4,
+        "Ongoing": 5,
+        "Finished": 6
+    };
+    //checkboxes auto stuff
+    const categories = [...new Set(products.flatMap(product => product.category))];
+    const progress = [...new Set(products.flatMap(product => product.progress))];
+    const categoryList = document.getElementById("categoryList");
+    const progressList = document.getElementById("progressList");
+
+    const productGrid = document.getElementById('productGrid');
+    const range = document.getElementById('range');
+    const rangeValue = document.getElementById('rangeValue');
+    //
+    const progress_down = document.getElementById('progress_down');
+    const progress_up = document.getElementById('progress_up');
+    const filter_option = document.getElementById('filter_option');
+
+    const filter_options = Array.from(document.querySelectorAll('#filter_option  > option')).map(e => e.id).filter(e => e);
+
+    //console.log(filter_options);
+
+
+
+    function initializeSlider() {
+        //Get all timestamps from the products
+        const timestamps = products.map(p => htmlDateToTimestamp(p.start_date));
+
+        const minTime = Math.min(...timestamps);
+        const maxTime = Math.max(...timestamps);
+
+        //Set slider attributes
+        range.min = minTime;
+        range.max = maxTime;
+        range.value = maxTime;
+
+        // 4. Update the text display immediately
+        rangeValue.textContent = timestampToHtmlDate(maxTime);
+    }
+
+    function htmlDateToTimestamp(dateStr) {
+        if(!dateStr || dateStr === "dd-mm-yy") return 0;
+        // Split the string by the hyphen
+        const [day, month, year] = dateStr.split('-').map(Number);
+        // Adjust 2-digit year (e.g., 26 -> 2026)
+        // Assumes 00-49 is 2000s and 50-99 is 1900s
+        const fullYear = year < 50 ? 2000 + year : 1900 + year;
+        // Note: JavaScript months are 0-indexed (Jan = 0, Dec = 11)
+        const dateObj = new Date(fullYear, month - 1, day);
+        return dateObj.getTime();
+    }
+
+    function timestampToHtmlDate(timestamp) {
+        const dateObj = new Date(timestamp);
+
+        const day = String(dateObj.getDate()).padStart(2, '0');
+        const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+
+        // Get last two digits of the year
+        const year = String(dateObj.getFullYear()).slice(-2);
+
+        return `${day}-${month}-${year}`;
+    }
+
+    function renderCategories(filteredList, List, className) {
+        if (filteredList.length === 0) {
+            List.innerHTML = `<p>No categories?!?!</p>`;
+            return;
+        }
+        List.innerHTML = filteredList.map(product => `
+        <label>
+            <input type="checkbox" class="${className}" value="${product}"> ${product}
+        </label>
+        <br>`).join('');
+
+    }
+
+    function filterList(listToFilter) {
+        console.log(document.querySelector("select").value);
+        switch (document.querySelector("select").value) {
+            case 'new-old':
+                listToFilter.sort((a,b) => htmlDateToTimestamp(a.start_date) - htmlDateToTimestamp(b.start_date));
+                //console.log("new-old");
+                break;
+            case 'old-new':
+                listToFilter.sort((a,b) => htmlDateToTimestamp(b.start_date) - htmlDateToTimestamp(a.start_date));
+                //console.log("old-new");
+                break;
+            case 'alphabetically_down':
+                listToFilter.sort((a, b) => {
+                    const nameA = a.name.toUpperCase(); // ignore upper and lowercase
+                    const nameB = b.name.toUpperCase(); // ignore upper and lowercase
+                    if (nameA < nameB) {
+                        return -1;
+                    }
+                    if (nameA > nameB) {
+                        return 1;
+                    }
+                    return 0;
+                });
+                break;
+            case 'alphabetically_up':
+                listToFilter.sort((a, b) => {
+                    const nameA = a.name.toUpperCase(); // ignore upper and lowercase
+                    const nameB = b.name.toUpperCase(); // ignore upper and lowercase
+                    if (nameA < nameB) {
+                        return 1;
+                    }
+                    if (nameA > nameB) {
+                        return -1;
+                    }
+                    return 0;
+                });
+                break;
+            case 'progress_down':
+                listToFilter.sort((a, b) => {
+                    const progressA = a.progress.map(p => ddm_progress[p]);
+                    const progressB = b.progress.map(p => ddm_progress[p]);
+                    if (progressA > progressB) return 1;
+                    if (progressA < progressB) return -1;
+                    return 0;
+                });
+                break;
+            case 'progress_up':
+                listToFilter.sort((a, b) => {
+                    const progressA = a.progress.map(p => ddm_progress[p]);
+                    const progressB = b.progress.map(p => ddm_progress[p]);
+                    if (progressA > progressB) return -1;
+                    if (progressA < progressB) return 1;
+                    return 0;
+                });
+                break;
+            default:
+                listToFilter.sort((a,b) => htmlDateToTimestamp(a.start_date) - htmlDateToTimestamp(b.start_date));
+                console.log("default");
+        }
+    }
+
+    function renderProducts(filteredList) {
+        if (filteredList.length === 0) {
+            productGrid.innerHTML = `<p>No project matches your criteria.</p>`;
+            return;
+        }
+
+        productGrid.innerHTML = filteredList.map(product => `<div class="project-card" ><a href=${product.link}>
+        <h3>${product.name}</h3>
+        <img src=${product.img} class="thumbnail">
+        <p>Status: <br>${product.progress.join(" ")}</p>
+        <p>Categories: <br>${product.category.join(" ")}</p>
+        <p>Start: ${product.start_date}  End: <nobr>${product.end_date}</nobr></p>
+        </a></div>`).join('');
+    }
+
+    function updateFilters() {
+        const currentSliderTimestamp = parseInt(range.value);
+        rangeValue.textContent = timestampToHtmlDate(currentSliderTimestamp);
+
+        const checkedCategories = Array.from(document.querySelectorAll('.filter_categorie'))
+            .filter(input => input.checked)
+            .map(input => input.value);
+
+        const checkedProgress = Array.from(document.querySelectorAll('.filter_progress'))
+            .filter(input => input.checked)
+            .map(input => input.value);
+
+        const filtered = products.filter(product => {
+            const categoryMatch = checkedCategories.length === 0 ||
+                product.category.some(cat => checkedCategories.includes(cat));
+            //console.log(categoryMatch);
+
+            const progressMatch = checkedProgress.length === 0 ||
+                product.progress.some(cat => checkedProgress.includes(cat));
+            //console.log(progressMatch);
+
+            // Date Logic: Compare timestamps, not strings
+            const productTimestamp = htmlDateToTimestamp(product.start_date);
+
+            // Only show projects that started Before the slider date
+            const dateSort = productTimestamp <= currentSliderTimestamp;
+
+            return categoryMatch && progressMatch && dateSort;
+        });
+        filter_option.onchange = filterList(filtered);
+
+        renderProducts(filtered);
+    }
+
+    // Listen for slider movement
+    filter_option.addEventListener('change', updateFilters);
+
+    document.addEventListener("DOMContentLoaded", function () {
+        range.addEventListener('input', updateFilters);
+        categoryList.addEventListener('change', updateFilters);
+        progressList.addEventListener('change', updateFilters);
+
+        renderCategories(categories, categoryList, "filter_categorie");
+        renderCategories(progress, progressList, "filter_progress");
+    });
+
+    initializeSlider();
+    renderProducts(products);
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>DieDesign - Contact</title>
+    <link rel="stylesheet" href="/PortFolio1/src/css/style.css">
+</head>
+<body>
+<div class="topNav">
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/index.html" >
+            HOME
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Contact/contact.html" >
+            Contact
+        </a>
+    </div>
+    <div class="tab selected" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Projects/projects.html" >
+            Projects
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Blog/blog.html" >
+            Blog
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Other/other.html" >
+            MISC
+        </a>
+    </div>
+    <div class="tab" oncontextmenu="javascript:alert('success!');return false;">
+        <a class="centerItem" href="/PortFolio1/src/html/Games/games.html" >
+            Games
+        </a>
+    </div>
+</div>
+<b style="color: red">ADD THE CODE AS A DOWNLOADABLE BLOCK or AS A SEPARATE HTML</b> <!-- https://www.w3schools.com/tags/att_a_download.asp -->
+<div style="padding-left: 2em; padding-right: 2em;">
+    <h1>Boids-display</h1>
+    <h2>Why?</h2>
+    <p>
+        Eindhoven has an annual light (art) festival called GLOW, this project was me developing the software and first prototype hardware for an art concept. <br>
+        The idea behind the concept was visualizing <a target="_blank" href="https://commons.wikimedia.org/wiki/File:Flock_of_birds_at_Rome.ogv">starling flocking behaviour.</a>
+    </p>
+    <h2>General working principal</h2>
+    <p>
+        Perhaps the most common method for simulating flocking behaviour is boids, where each entity or boid reacts to it's neighbouring entities. By following three simple rules.<br>
+    </p>
+        <ol>
+            <li><b>Separation:</b> Trying to distance itself from others, avoiding collisions.</li>
+            <li><b>Alignment:</b> Trying to align itself with other, moving in the same direction.</li>
+            <li><b>Cohesion:</b> Steering towards the group, to move as one.</li>
+        </ol>
+    <p>
+        This is the algorithm we decided on, mainly because of its simplicity and the fact that the core behaviour is described by only 3 variables.
+    </p>
+
+
+    <h2>c++ Simulation</h2>
+    <p>
+        I made a boids program in C++ using SMFL. I chose c++ because this was my first time doing non embedded programming and thought switching to python would be a PITA. <br>
+        In hindsight python or even javascript would've been far easier. <br>
+        <video width="50%" controls muted style="align: right;">
+            <source src="img/3_boids/boids_1.mp4" type="video/mp4">
+            <source src="img/3_boids/boids_1.mp4" type="video/ogg">
+            Your browser does not support HTML video.
+        </video>
+        <br>
+        This however is not yet a good representation of what we want our real life boids net to look like. We are dealing with LED's in a grid pattern, thus the simulation should represent that. <br>
+        By taking the average value of boids per grid segment we can calculate a brightness level per LED, and simulate it on a grid of smaller rectangles. <br>
+        <video width="50%" controls muted style="align: right;">
+            <source src="img/3_boids/boids_3.mp4" type="video/mp4">
+            <source src="img/3_boids/boids_3.mp4" type="video/ogg">
+            Your browser does not support HTML video.
+        </video>
+    </p>
+
+
+    <h2>Real life prototype</h2>
+    <p>
+        Having proven the concept by computer simulations, and getting the approval of GLOW I moved on with an actual tangible prototype. <br>
+        Made using a Rpi pico and an adressable LED string light, programmed using C++. <br>
+        <video width="400" controls muted>
+            <source src="img/3_boids/WhatsApp Video 2024-06-14 at 10.11.52.mp4" type="video/mp4">
+            <source src="img/3_boids/WhatsApp Video 2024-06-14 at 10.11.52.mp4" type="video/ogg">
+            Your browser does not support HTML video.
+        </video>
+        <br>
+        This prototype was once again shown to GLOW for approval and approval was granted including a promise for help with finding funding.
+    </p>
+
+    <h2>End result</h2>
+    <p>
+        At this point we where almost 2 months ahead of shedule. Sadly we didn't find enough funding in time, the project was moved to next year and eventually scrapped.
+    </p>
+
+</div>
+<footer>
+
+</footer>
+
+</body>
+</html>

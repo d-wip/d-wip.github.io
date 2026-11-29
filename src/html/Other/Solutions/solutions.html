@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>DieDesign - Other</title>
+    <link rel="stylesheet" href="/PortFolio1/src/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+
+
+    select {
+        -webkit-appearance: button;
+        -moz-appearance: button;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -webkit-padding-end: 0px;
+        -moz-padding-end: 0px;
+        -webkit-padding-start: 0px;
+        -moz-padding-start: 0px;
+        background-color: white; /* Fallback color if gradients are not supported */
+        background-position: center;
+        background-repeat: no-repeat;
+        border: 2px solid #AAA;
+        border-radius: 10px;
+        box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+        color: #555;
+        font-size: 10px;
+        margin: 0;
+        overflow: hidden;
+        padding-top: 2px;
+        padding-bottom: 2px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 100%;
+        max-width: 150px;
+    }
+    select option {
+        background-color: #AAA;
+        border-radius: 5px;
+        color: black;
+    }
+    select option:hover {
+        box-shadow: 0 0 10px 100px grey inset;
+        color : black;
+    }
+    select:hover {
+        background-color: dimgray;
+        color: white;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        height: 100%;
+    }
+
+    th {
+        text-align: left;
+    }
+
+    .topNav {
+        position: relative;
+        height: 10vh;
+        border: 2pt dashed greenyellow;
+    }
+
+    .exercise-body {
+        margin-top: 10vh;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        color: white;
+        border: 2pt dashed green;
+    }
+    </style>
+</head>
+<body>
+<div class="topNav">
+    <a href="/PortFolio1/index.html">Home</a>
+    <div>Solutions</div>
+
+    <label for="book">Book:</label>
+    <select id="book">
+        <option value="">Select a book</option>
+        <option value="Statics">Statics</option>
+        <option value="Dynamics">Dynamics</option>
+    </select>
+
+    <label for="chapter">Chapter:</label>
+    <select id="chapter">
+        <option value="">
+            Select a chapter
+        </option>
+    </select>
+
+    <label for="subchapter">Subchapter:</label>
+    <select id="subchapter">
+        <option value="">
+            Select a subchapter
+        </option>
+    </select>
+
+    <label for="exercise">Exercise:</label>
+    <select id="exercise">
+        <option value="">
+            Select an exercise
+        </option>
+    </select>
+</div>
+<div>
+    <div id="exercise-container">Ex should be here</div>
+</div>
+
+<script>
+    const library = {
+        Statics : {
+            "1: Stress": {
+                "1.1: Introduction": ["exf7", "exf8", "exf9", "exf10", "exf11", "exf12", "exf13", "exf14", "exf15", "exf16", "exf17", "exf18", "exf19", "exf20", "exf21", "exf22", "exf23", "exf24"],
+                "1.2: Equilibrium of a Deformable Body": ["exf1", "exf2", "exf3", "exf4", "exf5", "exf6"],
+                "1.3: Stress": [],
+                "1.4: Average Normal Stress in an Axially Loaded Bar": [],
+                "1.5: Average Shear Stress": [],
+                "1.6: Allowable Stress Design": [],
+                "1.7: Limit State Design": []
+            },
+            "2: Strain": {
+                "2.1: Deformation": [],
+                "2.2: Strain": []
+            },
+            "3: Mechanical Properties of Materials": {
+                "3.1: The Tension and Compression Test": [],
+                "3.2: The Stress-Strain Diagram": [],
+                "3.3: Stress-Strain Behavior of Ductile and Brittle Materials": [],
+                "3.4: Strain Energy": [],
+                "3.5: Poisson's Ratio": [],
+                "3.6: The Shear Stress-Strain Diagram": [],
+                "3.7: Failure of Materials Due to Creep and Fatigue": []
+            },
+            "4: Axial Load": {
+                "4.1: Saint-Venant's Principle": [],
+                "4.2: Elastic Deformation of an Axially Loaded Member": [],
+                "4.3: Principle of Superposition": [],
+                "4.4: Statically Indeterminate Axially Loaded Members": [],
+                "4.5: The Force Method of Analysis for Axially Loaded Members": [],
+                "4.6: Thermal Stress": [],
+                "4.7: Stress Concentrations": [],
+                "4.8: Inelastic Axial Deformation": [],
+                "4.9: Residual Stress": []
+            },
+            "5: Torsion": {
+                "5.1: Torsional Deformation of a Circular Shaft": [],
+                "5.2: The Torsion Formula": [],
+                "5.3: Power Transmission": [],
+                "5.4: Angle of Twist": [],
+                "5.5: Statically Indeterminate Torque-Loaded Members": [],
+                "5.6: Solid Noncircular Shafts": [],
+                "5.7: Thin-Walled Tubes Having Closed Cross Sections": [],
+                "5.8: Stress Concentration": [],
+                "5.9: Inelastic Torsion": [],
+                "5.10: Residual Stress": []
+            },
+            "6: Bending": {
+                "6.1: Shear and Moment Diagrams": [],
+                "6.2: Graphical Method for Constructing Shear and Moment Diagrams": [],
+                "6.3: Bending Deformation of a Straight Member": [],
+                "6.4: The Flexure Formula": [],
+                "6.5: Unsymmetric Bending": [],
+                "6.6: Composite Beams": [],
+                "6.7: Reinforced Concrete Beams": [],
+                "6.8: Curved Beams": [],
+                "6.9: Stress Concentrations": [],
+                "6.10: Inelastic Bending": []
+            },
+            "7: Transverse Shear": {
+                "7.1: Shear in Straight Members": [],
+                "7.2: The Shear Formula": [],
+                "7.3: Shear Flow in Built-Up Members": [],
+                "7.4: Shear Flow in Thin-Walled Members": [],
+                "7.5: Shear Center for Open Thin-Walled Members": []
+            },
+            "8: Combined Loadings": {
+                "8.1: Thin-Walled Pressure Vessels": [],
+                "8.2: State of Stress Caused by Combined Loadings": []
+            },
+            "9: Stress Transformation": {
+                "9.1: Plane-Stress Transformation": [],
+                "9.2: General Equations of Plane-Stress Transformation": [],
+                "9.3: Principal Stresses and Maximum In-Plane Shear Stress": [],
+                "9.4: Mohr's Circle-Plane Stress": [],
+                "9.5: Absolute Maximum Shear Stress": []
+            },
+            "10: Strain Transformation": {
+                "10.1: Plane Strain": [],
+                "10.2: General Equations of Plane-Strain Transformation": [],
+                "10.3: Mohr's Circle-Plane Strain": [],
+                "10.4: Absolute Maximum Shear Strain": [],
+                "10.5: Strain Rosettes": [],
+                "10.6: Material Property Relationships": [],
+                "10.7: Theories of Failure": []
+            },
+            "11: Design of Beams and Shafts": {
+                "11.1: Basis for Beam Design": [],
+                "11.2: Prismatic Beam Design": [],
+                "11.3: Fully Stressed Beams": [],
+                "11.4: Shaft Design": []
+            },
+            "12: Deflection of Beams and Shafts": {
+                "12.1: The Elastic Curve": [],
+                "12.2: Slope and Displacement by Integration": [],
+                "12.3: Discontinuity Functions": [],
+                "12.4: Slope and Displacement by the Moment-Area Method": [],
+                "12.5: Method of Superposition": [],
+                "12.6: Statically Indeterminate Beams and Shafts": [],
+                "12.7: Statically Indeterminate Beams and Shafts-Method of Integration": [],
+                "12.8: Statically Indeterminate Beams and Shafts-Moment-Area Method": [],
+                "12.9: Statically Indeterminate Beams and Shafts-Method of Superposition": []
+            },
+            "13: Buckling of Columns": {
+                "13.1: Critical Load": [],
+                "13.2: Ideal Column with Pin Supports": [],
+                "13.3: Columns Having Various Types of Supports": [],
+                "13.4: The Secant Formula": [],
+                "13.5: Inelastic Buckling": [],
+                "13.6: Design of Columns for Concentric Loading": [],
+                "13.7: Design of Columns for Eccentric Loading": []
+            },
+            "14: Energy Methods": {
+                "14.1: External Work and Strain Energy": [],
+                "14.2: Elastic Strain Energy for Various Types of Loading": [],
+                "14.3: Conservation of Energy": [],
+                "14.4: Impact Loading": [],
+                "14.5: Principle of Virtual Work": [],
+                "14.6: Principle of Virtual Forces": [],
+                "14.7: Method of Virtual Forces Applied to Beams": [],
+                "14.8: Castigliano's Theorem": [],
+                "14.9: Castigliano's Theorem Applied to Trusses": [],
+                "14.10: Castigliano's Theorem Applied to Beams": []
+            }
+        },
+        Dynamics: {
+            "12: Kinematics of a Particle": {
+                "12.1: Introduction": ["ex1", "ex2", "ex3"],
+                "12.2: Rectilinear Kinematics, Continuous Motion": ["exf1", "exf2", "exf3", "exf4", "exf5", "exf6", "exf7", "exf8"],
+                "12.3: Rectilinear Kinematics, Erratic Motion": [],
+                "12.4: General Curvilinear Motion": [],
+                "12.5: Curvilinear Motion, Rectangular Components": [],
+                "12.6: Motion of a Projectile": [],
+                "12.7: Curvilinear Motion, Normal and Tangential Components": [],
+                "12.8: Cylindrical Components": [],
+                "12.9: Absolute Dependent Motion Analysis of Two Particles": [],
+                "12.10: Relative-Motion Analysis of Two Particles Using Translating Axes": []
+            },
+            "13: Kinetics of a Particle, Force and Acceleration": {
+                "13.1: Newton's Second Law of Motion": [],
+                "13.2: The Equation of Motion": [],
+                "13.3: Equation of Motion for a System of Particles": [],
+                "13.4: Equations of Motion, Rectangular Coordinates": [],
+                "13.5: Equations of Motion, Normal and Tangential Coordinates": [],
+                "13.6: Equations of Motion, Cylindrical Coordinates": [],
+                "13.7: Central-Force Motion and Space Mechanics": []
+            },
+            "14: Kinetics of a Particle, Work and Energy": {
+                "14.1: The Work of a Force": [],
+                "14.2: Principle of Work and Energy": [],
+                "14.3: Principle of Work and Energy for a System of Particles": [],
+                "14.4: Power and Efficiency": [],
+                "14.5: Conservative Forces and Potential Energy": [],
+                "14.6: Conservation of Energy": []
+            },
+            "15: Kinetics of a Particle, Impulse and Momentum": {
+                "15.1: Principle of Linear Impulse and Momentum": [],
+                "15.2: Principle of Linear Impulse and Momentum for a System of Particles": [],
+                "15.3: Conservation of Linear Momentum for a System of Particles": [],
+                "15.4: Impact": [],
+                "15.5: Angular Momentum": [],
+                "15.6: Relation Between Moment of a Force and Angular Momentum": [],
+                "15.7: Principle of Angular Impulse and Momentum": [],
+                "15.8: Steady Flow of a Fluid Stream": []
+            },
+            "16: Planar Kinematics of a Rigid Body": {
+                "16.1: Rigid-Body Motion": [],
+                "16.2: Translation": [],
+                "16.3: Rotation about a Fixed Axis": [],
+                "16.4: Absolute Motion Analysis": [],
+                "16.5: Relative-Motion Analysis, Velocity": [],
+                "16.6: Instantaneous Center of Zero Velocity": [],
+                "16.7: Relative-Motion Analysis, Acceleration": [],
+                "16.8: Relative-Motion Analysis, Rotating Axes": []
+            },
+            "17: Planar Kinetics of a Rigid Body, Force and Acceleration": {
+                "17.1: Moment of Inertia": [],
+                "17.2: Planar Kinetic Equations of Motion": [],
+                "17.3: Equations of Motion, Translation": [],
+                "17.4: Equations of Motion, Rotation about a Fixed Axis": [],
+                "17.5: Equations of Motion, General Plane Motion": []
+            },
+            "18: Planar Kinetics of a Rigid Body, Work and Energy": {
+                "18.1: Kinetic Energy": [],
+                "18.2: The Work of a Force": [],
+                "18.3: The Work of a Couple Moment": [],
+                "18.4: Principle of Work and Energy": [],
+                "18.5: Conservation of Energy": []
+            },
+            "19: Planar Kinetics of a Rigid Body, Impulse and Momentum": {
+                "19.1: Linear and Angular Momentum": [],
+                "19.2: Principle of Impulse and Momentum": [],
+                "19.3: Conservation of Momentum": [],
+                "19.4: Eccentric Impact": []
+            },
+            "20: Three-Dimensional Kinematics of a Rigid Body": {
+                "20.1: Rotation About a Fixed Point": [],
+                "20.2: The Time Derivative of a Vector Measured from a Fixed or Translating-Rotating System": [],
+                "20.3: General Motion": [],
+                "20.4: Relative-Motion Analysis Using Translating and Rotating Axes": []
+            },
+            "21: Three-Dimensional Kinetics of a Rigid Body": {
+                "21.1: Moments and Products of Inertia": [],
+                "21.2: Angular Momentum": [],
+                "21.3: Kinetic Energy": [],
+                "21.4: Equations of Motion": [],
+                "21.5: Gyroscopic Motion": [],
+                "21.6: Torque-Free Motion": []
+            },
+            "22: Vibrations": {
+                "22.1: Undamped Free Vibration": [],
+                "22.2: Energy Methods": [],
+                "22.3: Undamped Forced Vibration": [],
+                "22.4: Viscous Damped Free Vibration": [],
+                "22.5: Viscous Damped Forced Vibration": [],
+                "22.6: Electrical Circuit Analogs": []
+            }
+        }
+    };
+    const bookSelect = document.getElementById("book");
+    const chapterSelect = document.getElementById("chapter");
+    const subchapterSelect = document.getElementById("subchapter");
+    const exerciseSelect = document.getElementById("exercise");
+
+    function resetDropdown(dropdown, placeholder) {
+        dropdown.innerHTML = `<option value="">${placeholder}</option>`;
+    }
+
+    bookSelect.addEventListener("change", function () {
+        const book = this.value;
+
+        resetDropdown(chapterSelect, "Select Chapter");
+        resetDropdown(subchapterSelect, "Select Subchapter");
+        resetDropdown(exerciseSelect, "Select Exercise");
+
+        if (library[book]) {
+            Object.keys(library[book]).forEach(chapter => {
+                const option = document.createElement("option");
+                option.value = chapter;
+                option.textContent = chapter;
+                chapterSelect.appendChild(option);
+            });
+        }
+    });
+
+    chapterSelect.addEventListener("change", function () {
+        const book = bookSelect.value;
+        const chapter = this.value;
+
+        resetDropdown(subchapterSelect, "Select Subchapter");
+        resetDropdown(exerciseSelect, "Select Exercise");
+
+        if (library[book][chapter]) {
+            Object.keys(library[book][chapter]).forEach(subchapter => {
+                const option = document.createElement("option");
+                option.value = subchapter;
+                option.textContent = subchapter;
+                subchapterSelect.appendChild(option);
+            });
+        }
+    });
+
+    subchapterSelect.addEventListener("change", function () {
+        const book = bookSelect.value;
+        const chapter = chapterSelect.value;
+        const subchapter = this.value;
+
+        resetDropdown(exerciseSelect, "Select Exercise");
+
+        if (library[book][chapter][subchapter]) {
+            library[book][chapter][subchapter].forEach(exercise => {
+                const option = document.createElement("option");
+                option.value = exercise;
+                option.textContent = exercise;
+                exerciseSelect.appendChild(option);
+            });
+        }
+    });
+
+    async function loadExercise(bookFolder, chapterFolder, subFolder, exerciseNR) {
+        const container = document.getElementById("exercise-container");
+        const path = `/PortFolio1/src/html/Other/Solutions/${bookFolder}/${chapterFolder}/${subFolder}/${exerciseNR}`;
+
+        try {
+            const response = await fetch(path);
+            const exHTML = await response.text();
+            container.innerHTML = exHTML;
+
+            // 1. Re-run scripts (for p5.js)
+            const scripts = container.querySelectorAll("script");
+            scripts.forEach(oldScript => {
+                const newScript = document.createElement("script");
+
+                // Copy all attributes (src, type, etc.)
+                Array.from(oldScript.attributes).forEach(attr =>
+                    newScript.setAttribute(attr.name, attr.value)
+                );
+
+                // Copy the internal code
+                newScript.textContent = oldScript.textContent;
+
+                // Safety check: ensure the script is still in the DOM
+                if (oldScript.parentNode) {
+                    oldScript.parentNode.replaceChild(newScript, oldScript);
+                }
+            });
+
+            // 2. FIX INLINE MATH: Manually trigger KaTeX on the new content
+            if (window.renderMathInElement) {
+                renderMathInElement(container, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError: false
+                });
+            }
+
+        } catch (err) {
+            console.error("Error:", err);
+        }
+    }
+
+    exerciseSelect.addEventListener("change", function () {
+        const book = bookSelect.value;
+        const chapter = chapterSelect.value;
+        const subchapter = subchapterSelect.value;
+        const exercise = this.value;
+        console.log(chapter, subchapter, exercise);
+
+        if (exercise) {
+            // We need to clean the strings (e.g., "12: Kinematics..." -> "12")
+            // and (e.g., "12.1: Introduction" -> "12-1") to match your folders
+            const bookFolder = book;
+            const chapterFolder = 'ch'+chapter.split(':')[0].trim();
+            const subFolder = subchapter.split(':')[0].trim().replace('.', '-');
+            const exerciseNR = `${exercise}.html`;
+            console.log(chapterFolder,subFolder,exerciseNR);
+
+            loadExercise(bookFolder, chapterFolder, subFolder, exerciseNR);
+        }
+    });
+</script>
+<script src="/PortFolio1/src/js/other.js"></script>
+</body>
+</html>
